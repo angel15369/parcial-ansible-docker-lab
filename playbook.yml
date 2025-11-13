@@ -1,0 +1,24 @@
+---
+- name: Parcial de Ansible
+  hosts: servers
+  become: yes
+  tasks:
+
+    - name: Actualizar APT
+      apt:
+        update_cache: yes
+
+    - name: Crear carpeta /parcial
+      file:
+        path: /parcial
+        state: directory
+
+    - name: Crear archivo dentro de /parcial
+      copy:
+        dest: /parcial/examen.txt
+        content: "Este es mi parcial de Ansible"
+
+    - name: Instalar htop
+      apt:
+        name: htop
+        state: present
